@@ -34,6 +34,20 @@ st.warning(
 )
 
 
+@st.cache_resource(show_spinner=False)
+def load_model(model_path_str: str) -> CNNLSTM:
+    """Load and cache the trained CNN-LSTM checkpoint once per session."""
+    model = CNNLSTM().to(DEVICE)
+    checkpoint = torch.load(
+        model_path_str,
+        map_location=DEVICE,
+        weights_only=True,
+    )
+    model.load_state_dict(checkpoint)
+    model.eval()
+    return model
+
+
 # -----------------------------
 # Video upload
 # -----------------------------
@@ -68,16 +82,8 @@ if uploaded_video is not None:
                     temp_path = Path(temp_file.name)
 
                 with st.spinner("Analyzing video..."):
-                    # Load trained model
-                    model = CNNLSTM().to(DEVICE)
-
-                    checkpoint = torch.load(
-                        model_path,
-                        map_location=DEVICE,
-                        weights_only=True,
-                    )
-                    model.load_state_dict(checkpoint)
-                    model.eval()
+                    # Load cached trained model
+                    model = load_model(str(model_path))
 
                     # Extract frames and prepare batch dimension
                     video_tensor = extract_frames(str(temp_path))
