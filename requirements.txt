@@ -1,0 +1,12 @@
+# Core deep learning & numerical computing
+torch>=2.0.0
+numpy>=1.24.0
+
+# Video processing
+opencv-python>=4.8.0
+
+# Evaluation metrics & classification reports
+scikit-learn>=1.3.0
+
+# Interactive web demo interface
+streamlit>=1.30.0

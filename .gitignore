@@ -1,0 +1,84 @@
+# ==========================================
+# Python & Virtual Environments
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+.venv/
+venv/
+ENV/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ==========================================
+# Jupyter Notebooks
+# ==========================================
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+
+# ==========================================
+# macOS & IDE Artifacts
+# ==========================================
+.DS_Store
+**/.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ==========================================
+# Environment & Secrets
+# ==========================================
+.env
+.env.*
+*.pem
+*.key
+
+# ==========================================
+# Large Datasets & Raw Media (Keep Locally)
+# ==========================================
+# Raw UCF-Crime CCTV videos (~2.7 GB) and third-party dataset readme
+data/raw/
+ReadMe-Anomaly-Detection.txt
+
+# Preprocessed NumPy frame sequences (~158 MB) — regenerate via src/preprocess_split.py
+data/processed/pilot/
+data/processed/sequences/
+
+# Raw video frames extracted for local inspection
+outputs/previews/
+
+# Video files anywhere in the repository
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.npy
+*.npz
+
+# Temporary & Log Files
+*.log
+*.tmp
+tmp/
